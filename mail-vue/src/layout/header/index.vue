@@ -41,11 +41,12 @@
     <div class="toolbar">
       <div
         v-if="settingStore.settings.donate === 0"
-        class="icon-item donate-entry"
+        class="donate-entry"
         :title="$t('donate')"
         @click="openDonate"
       >
-        <Icon icon="mingcute:heart-fill" width="20" height="20" color="#ff6b81"/>
+        <Icon icon="mingcute:heart-fill" width="18" height="18" color="#ff6b81"/>
+        <span class="donate-label">{{ $t('donate') }}</span>
       </div>
       <el-dropdown
         ref="userDropdownRef"
@@ -515,6 +516,28 @@ onBeforeUnmount(() => {
 
   .icon-item:hover {
     background: var(--base-fill);
+  }
+
+  .donate-entry {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+
+    .donate-label {
+      font-size: 11px;
+      line-height: 1;
+      color: var(--el-text-color-regular);
+    }
+
+    &:hover {
+      background: var(--base-fill);
+    }
   }
 
   .avatar {

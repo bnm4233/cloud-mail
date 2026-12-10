@@ -153,7 +153,8 @@
       <Icon icon="mingcute:github-line" color="#1890ff" width="20" height="20" />
     </a>
     <div v-show="settingStore.settings.donate === 0" class="donate-entry" :title="$t('donate')" @click="donateRef?.open()">
-      <Icon icon="mingcute:heart-fill" color="#ff6b81" width="20" height="20" />
+      <Icon icon="mingcute:heart-fill" color="#ff6b81" width="18" height="18" />
+      <span class="donate-label">{{ $t('donate') }}</span>
     </div>
     <donate ref="donateRef"/>
   </div>
@@ -793,12 +794,13 @@ function submitRegister() {
 
 .donate-entry {
   position: fixed;
-  width: 35px;
-  height: 35px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-radius: 50%;
+  gap: 2px;
+  padding: 6px 10px;
+  border-radius: 18px;
   background: var(--el-bg-color);
   bottom: 10px;
   right: 55px;
@@ -806,6 +808,12 @@ function submitRegister() {
   border: 1px solid var(--el-border-color-light);
   box-shadow: var(--el-box-shadow-light);
   cursor: pointer;
+
+  .donate-label {
+    font-size: 11px;
+    line-height: 1;
+    color: var(--el-text-color-regular);
+  }
 }
 
 :deep(.el-input-group__append) {
