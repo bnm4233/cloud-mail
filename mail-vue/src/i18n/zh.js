@@ -402,10 +402,10 @@ const zh = {
     donateAddress: 'USDT 钱包地址',
     donateNetwork: '网络',
     donateNetworkDesc: '选择转账网络，务必与钱包地址一致',
-    donateDesc: '感谢您的支持，捐赠将用于维持服务运行',
+    donateDesc: '如果您觉得本服务对您有帮助，欢迎自愿捐赠支持，您的每一份心意都是我们持续运营的动力，衷心感谢！',
     donateScanTip: '扫码捐赠',
     donateAddressTip: 'USDT 转账',
     donateCopyAddress: '复制地址',
-    donateNetworkWarning: '请确认转账网络为 {network}，转错网络资产将无法找回',
+    donateNetworkWarning: '感谢您的慷慨支持！转账时请选择 {network} 网络，以便捐赠顺利到账。',
 }
 export default zh

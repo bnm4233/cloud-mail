@@ -402,11 +402,11 @@ const en = {
     donateAddress: 'USDT wallet address',
     donateNetwork: 'Network',
     donateNetworkDesc: 'Choose the transfer network; it must match the wallet address',
-    donateDesc: 'Thanks for your support. Donations help keep this service running',
+    donateDesc: 'If you find this service helpful, you are welcome to support us with a voluntary donation. Every bit of kindness keeps us going. Thank you so much!',
     donateScanTip: 'Scan to donate',
     donateAddressTip: 'USDT transfer',
     donateCopyAddress: 'Copy address',
-    donateNetworkWarning: 'Make sure the transfer network is {network}. Funds sent on the wrong network cannot be recovered',
+    donateNetworkWarning: 'Thank you for your generous support! Please choose the {network} network when transferring so your donation arrives smoothly.',
 }
 
 export default en
