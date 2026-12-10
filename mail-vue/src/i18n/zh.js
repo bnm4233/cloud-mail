@@ -393,8 +393,6 @@ const zh = {
     clientId: '客户端 ID',
     clientSecret: '客户端密钥',
     notOwner: '基础邮箱不属于您',
-    privacyPolicy: '隐私政策',
-    termsOfService: '服务条款',
     donate: '捐赠',
     donateSetting: '捐赠设置',
     donateSwitch: '捐赠入口',
