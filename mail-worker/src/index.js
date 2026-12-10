@@ -9,6 +9,7 @@ import analysisService from './service/analysis-service';
 import { handleWsUpgrade } from './websocket/connect';
 import proxyService from './service/proxy-service';
 import privacyPolicyHtml from './template/privacy-policy';
+import termsOfServiceHtml from './template/terms-of-service';
 export { MailHub } from './websocket/hub'; // Durable Object 必须从 Worker 入口导出
 export default {
 	 async fetch(req, env, ctx) {
@@ -28,6 +29,16 @@ export default {
 		// 隐私政策静态页：供 OAuth 审核及用户查阅，无需登录。
 		if (url.pathname === '/privacy' || url.pathname === '/privacy/') {
 			return new Response(privacyPolicyHtml, {
+				headers: {
+					'Content-Type': 'text/html; charset=utf-8',
+					'Cache-Control': 'public, max-age=3600'
+				}
+			});
+		}
+
+		// 服务条款静态页：供 OAuth 审核及用户查阅，无需登录。
+		if (url.pathname === '/terms' || url.pathname === '/terms/') {
+			return new Response(termsOfServiceHtml, {
 				headers: {
 					'Content-Type': 'text/html; charset=utf-8',
 					'Cache-Control': 'public, max-age=3600'
