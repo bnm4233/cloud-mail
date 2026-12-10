@@ -39,6 +39,14 @@
       @reset="returnToList('all-email')"
     />
     <div class="toolbar">
+      <div
+        v-if="settingStore.settings.donate === 0"
+        class="icon-item donate-entry"
+        :title="$t('donate')"
+        @click="openDonate"
+      >
+        <Icon icon="mingcute:heart-fill" width="20" height="20" color="#ff6b81"/>
+      </div>
       <el-dropdown
         ref="userDropdownRef"
         trigger="click"
@@ -95,6 +103,7 @@
         </template>
       </el-dropdown>
     </div>
+    <donate ref="donateRef"/>
   </div>
 </template>
 
@@ -113,6 +122,7 @@ import {useI18n} from "vue-i18n";
 import {setExtend} from "@/utils/day.js"
 import emailSearch from '@/components/email-search/index.vue'
 import allEmailSearch from '@/components/all-email-search/index.vue'
+import donate from '@/components/donate/index.vue'
 import {useEmailStore} from '@/store/email.js'
 import {useSendStore} from '@/store/send.js'
 
@@ -125,6 +135,7 @@ const emailStore = useEmailStore()
 const sendStore = useSendStore()
 const logoutLoading = ref(false)
 const userDropdownRef = ref(null)
+const donateRef = ref(null)
 const userCardVisible = ref(false)
 const outsidePointerEvents = ['mousedown', 'pointerup', 'mouseup', 'click', 'pointercancel']
 let blockOutsideClick = false
@@ -245,6 +256,10 @@ function changeLang(lang) {
 
 function openSend() {
   uiStore.writerRef.open()
+}
+
+function openDonate() {
+  donateRef.value?.open()
 }
 
 function changeAside() {

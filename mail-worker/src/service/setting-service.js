@@ -192,6 +192,35 @@ const settingService = {
 		return background;
 	},
 
+	async setDonateQrcode(c, params) {
+
+		let { donateQrcode } = params
+
+		const { donateQrcode: oldQrcode } = await this.query(c);
+		if (oldQrcode && !oldQrcode.startsWith('http')) {
+			await r2Service.delete(c, oldQrcode)
+		}
+
+		if (donateQrcode && !donateQrcode.startsWith('http')) {
+
+			const file = fileUtils.base64ToFile(donateQrcode)
+
+			const arrayBuffer = await file.arrayBuffer();
+			donateQrcode = constant.DONATE_QRCODE_PREFIX + await fileUtils.getBuffHash(arrayBuffer) + fileUtils.getExtFileName(file.name);
+
+			await r2Service.putObj(c, donateQrcode, arrayBuffer, {
+				contentType: file.type,
+				cacheControl: `public, max-age=31536000, immutable`,
+				contentDisposition: `inline; filename="${file.name}"`
+			});
+
+		}
+
+		await orm(c).update(setting).set({ donateQrcode }).run();
+		await this.refresh(c);
+		return donateQrcode;
+	},
+
 
 	async setBlacklist(c, params) {
 		const { blackSubject, blackContent, blackFrom  } = params
@@ -240,7 +269,11 @@ const settingService = {
 			googleClientId: settingRow.googleClientId,
 			googleSwitch: settingRow.googleSwitch,
 			minEmailPrefix: settingRow.minEmailPrefix,
-			projectLink: settingRow.projectLink
+			projectLink: settingRow.projectLink,
+			donate: settingRow.donate,
+			donateQrcode: settingRow.donateQrcode,
+			donateAddress: settingRow.donateAddress,
+			donateNetwork: settingRow.donateNetwork
 		};
 	},
 

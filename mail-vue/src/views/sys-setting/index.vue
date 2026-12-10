@@ -394,6 +394,34 @@
             </div>
           </div>
 
+          <!-- Donation Settings Card -->
+          <div class="settings-card">
+            <div class="card-title">{{ $t('donateSetting') }}</div>
+            <div class="card-content">
+              <div class="setting-item">
+                <div>
+                  <span>{{ $t('donateSwitch') }}</span>
+                  <el-tooltip effect="dark" :content="$t('donateSwitchDesc')">
+                    <Icon class="warning" icon="fe:warning" width="18" height="18"/>
+                  </el-tooltip>
+                </div>
+                <div>
+                  <el-switch @change="changeField('donate', $event)" :before-change="beforeChange" :active-value="0"
+                             :inactive-value="1" v-model="setting.donate"/>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div><span>{{ $t('donate') }}</span></div>
+                <div class="forward">
+                  <span>{{ setting.donate === 0 ? $t('enabled') : $t('disabled') }}</span>
+                  <el-button class="opt-button" size="small" type="primary" @click="openDonateSetting">
+                    <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
+                  </el-button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="settings-card">
             <div class="card-title">Workers AI</div>
             <div class="card-content">
@@ -921,13 +949,51 @@ Authorization: &lt;secret&gt;</pre>
         </el-form>
         <el-button type="primary" style="width: 100%;" :loading="settingLoading" @click="saveAiCodeFilter">{{ $t('save') }}</el-button>
       </el-dialog>
+      <el-dialog v-model="donateShow" :title="$t('donateSetting')" class="forward-dialog" @closed="resetDonateForm">
+        <div class="donate-set-body">
+          <div class="donate-qrcode">
+            <el-image
+                class="donate-qrcode-img"
+                :src="donateQrcodePreview"
+                :preview-src-list="donateQrcodePreview ? [donateQrcodePreview] : []"
+                fit="contain"
+            >
+              <template #error>
+                <div class="error-image">
+                  <Icon icon="ph:image" width="24" height="24"/>
+                </div>
+              </template>
+            </el-image>
+            <div class="donate-qrcode-btn">
+              <el-button size="small" type="primary" plain @click="openDonateQrcodeUpload">{{ $t('localUpload') }}</el-button>
+              <el-button size="small" type="primary" plain @click="clearDonateQrcode">{{ $t('clear') }}</el-button>
+            </div>
+            <div class="donate-tip">{{ $t('donateQrcodeDesc') }}</div>
+          </div>
+          <el-input :placeholder="$t('donateAddress')" v-model="donateForm.address" @keyup.enter="saveDonate"/>
+          <div class="tg-msg-label">
+            <span>{{ $t('donateNetwork') }}</span>
+            <el-select v-model="donateForm.network" filterable allow-create default-first-option>
+              <el-option v-for="item in donateNetworkOptions" :key="item" :label="item" :value="item"/>
+            </el-select>
+          </div>
+          <div class="donate-tip">{{ $t('donateNetworkDesc') }}</div>
+        </div>
+        <template #footer>
+          <div class="dialog-footer">
+            <el-switch v-model="donateForm.donate" :active-value="0" :inactive-value="1" :active-text="$t('enable')"
+                       :inactive-text="$t('disable')"/>
+            <el-button :loading="settingLoading" type="primary" @click="saveDonate">{{ $t('save') }}</el-button>
+          </div>
+        </template>
+      </el-dialog>
     </el-scrollbar>
   </div>
 </template>
 
 <script setup>
 import {computed, defineOptions, nextTick, reactive, ref} from "vue";
-import {deleteBackground, setBackground, setBlackList, settingQuery, settingSet} from "@/request/setting.js";
+import {deleteBackground, setBackground, setBlackList, setDonateQrcode, settingQuery, settingSet} from "@/request/setting.js";
 import {useSettingStore} from "@/store/setting.js";
 import {useUiStore} from "@/store/ui.js";
 import {useUserStore} from "@/store/user.js";
@@ -1047,6 +1113,17 @@ const blackListForm = ref({
   blackFrom: []
 })
 const aiCodeFilter = ref([])
+
+const donateShow = ref(false)
+const donateForm = reactive({
+  donate: 1,
+  address: '',
+  network: 'TRC20'
+})
+const donateNetworkOptions = ['TRC20', 'ERC20', 'BEP20', 'Polygon', 'Arbitrum', 'TON']
+const donateQrcodePreview = ref('')
+let donateQrcodeFile = null
+const donateQrcodeChanged = ref(false)
 
 const tgChatId = ref([])
 const customDomain = ref('')
@@ -1471,6 +1548,69 @@ function saveAiCodeFilter() {
   editSetting({aiCodeFilter: aiCodeFilter.value + ''})
 }
 
+function openDonateSetting() {
+  if (settingLoading.value) return
+  resetDonateForm()
+  donateShow.value = true
+}
+
+function resetDonateForm() {
+  donateForm.donate = setting.value.donate ?? 1
+  donateForm.address = setting.value.donateAddress || ''
+  donateForm.network = setting.value.donateNetwork || 'TRC20'
+  donateQrcodePreview.value = setting.value.donateQrcode ? cvtR2Url(setting.value.donateQrcode) : ''
+  donateQrcodeFile = null
+  donateQrcodeChanged.value = false
+}
+
+function openDonateQrcodeUpload() {
+  const doc = document.createElement('input')
+  doc.setAttribute('type', 'file')
+  doc.setAttribute('accept', 'image/*')
+  doc.click()
+  doc.onchange = (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+    donateQrcodeFile = file
+    donateQrcodeChanged.value = true
+    donateQrcodePreview.value = URL.createObjectURL(file)
+  }
+}
+
+function clearDonateQrcode() {
+  donateQrcodeFile = null
+  donateQrcodeChanged.value = true
+  donateQrcodePreview.value = ''
+}
+
+function saveDonate() {
+  const form = {
+    donate: donateForm.donate,
+    donateAddress: donateForm.address.trim(),
+    donateNetwork: donateForm.network.trim()
+  }
+
+  if (!donateQrcodeChanged.value) {
+    editSetting(form)
+    return
+  }
+
+  settingLoading.value = true
+  const upload = donateQrcodeFile
+      ? fileToBase64(donateQrcodeFile, true).then(base64 => setDonateQrcode(base64))
+      : setDonateQrcode('')
+
+  upload.then(key => {
+    setting.value.donateQrcode = key
+    donateQrcodeFile = null
+    donateQrcodeChanged.value = false
+    settingLoading.value = false
+    editSetting(form)
+  }).catch(() => {
+    settingLoading.value = false
+  })
+}
+
 const opacityChange = debounce(doOpacityChange, 1000, {
   leading: false,
   trailing: true
@@ -1738,6 +1878,7 @@ function editSetting(settingForm, refreshStatus = true) {
     aiCodeFilterShow.value = false
     autoCleanShow.value = false
     oauthSettingShow.value = false
+    donateShow.value = false
   }).catch((e) => {
     loginOpacity.value = setting.value.loginOpacity
     setting.value = {...setting.value, ...JSON.parse(backup)}
@@ -2264,6 +2405,45 @@ form .el-button {
 
 :deep(.el-select__wrapper) {
   min-height: 28px;
+}
+
+.donate-set-body {
+  display: flex;
+  flex-direction: column;
+
+  .donate-qrcode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+
+    .donate-qrcode-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 4px;
+      border: 1px solid var(--light-border);
+    }
+
+    .donate-qrcode-btn {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+  }
+
+  .tg-msg-label {
+    margin-top: 15px;
+
+    .el-select {
+      width: 150px;
+    }
+  }
+
+  .donate-tip {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+    margin-top: 8px;
+  }
 }
 
 </style>

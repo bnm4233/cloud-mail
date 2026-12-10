@@ -152,6 +152,10 @@
     <a v-show="settingStore.settings.projectLink" class="github" href="https://github.com/maillab/cloud-mail">
       <Icon icon="mingcute:github-line" color="#1890ff" width="20" height="20" />
     </a>
+    <div v-show="settingStore.settings.donate === 0" class="donate-entry" :title="$t('donate')" @click="donateRef?.open()">
+      <Icon icon="mingcute:heart-fill" color="#ff6b81" width="20" height="20" />
+    </div>
+    <donate ref="donateRef"/>
   </div>
 </template>
 
@@ -175,6 +179,7 @@ import {useI18n} from "vue-i18n";
 import {oauthBindUser, oauthLinuxDoLogin, oauthGithubLogin, oauthGoogleLogin} from "@/request/ouath.js";
 import {reloadTurnstileScript} from "@/utils/turnstile-script.js";
 import loading from "@/components/loading/index.vue";
+import donate from "@/components/donate/index.vue";
 
 const {t} = useI18n();
 const accountStore = useAccountStore();
@@ -186,6 +191,7 @@ const loginLoading = ref(false)
 const bindLoading = ref(false)
 const oauthLoading = ref(false);
 const showBindForm = ref(false);
+const donateRef = ref(null);
 const show = ref('login')
 
 const oauthKeys = ['linuxdo', 'github', 'google']
@@ -779,6 +785,23 @@ function submitRegister() {
   background: var(--el-bg-color);
   bottom: 10px;
   right: 10px;
+  z-index: 1000;
+  border: 1px solid var(--el-border-color-light);
+  box-shadow: var(--el-box-shadow-light);
+  cursor: pointer;
+}
+
+.donate-entry {
+  position: fixed;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--el-bg-color);
+  bottom: 10px;
+  right: 55px;
   z-index: 1000;
   border: 1px solid var(--el-border-color-light);
   box-shadow: var(--el-box-shadow-light);

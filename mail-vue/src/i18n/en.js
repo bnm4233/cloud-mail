@@ -393,6 +393,20 @@ const en = {
     clientId: 'Client ID',
     clientSecret: 'Client Secret',
     notOwner: 'Base email does not belong to you',
+    donate: 'Donate',
+    donateSetting: 'Donation settings',
+    donateSwitch: 'Donate entry',
+    donateSwitchDesc: 'Show a donate button in the header when enabled',
+    donateQrcode: 'Payment QR code',
+    donateQrcodeDesc: 'Upload a QR code image to show in the donate dialog',
+    donateAddress: 'USDT wallet address',
+    donateNetwork: 'Network',
+    donateNetworkDesc: 'Choose the transfer network; it must match the wallet address',
+    donateDesc: 'Thanks for your support. Donations help keep this service running',
+    donateScanTip: 'Scan to donate',
+    donateAddressTip: 'USDT transfer',
+    donateCopyAddress: 'Copy address',
+    donateNetworkWarning: 'Make sure the transfer network is {network}. Funds sent on the wrong network cannot be recovered',
 }
 
 export default en

@@ -28,6 +28,11 @@ app.delete('/setting/deleteBackground', async (c) => {
 	return c.json(result.ok());
 });
 
+app.put('/setting/setDonateQrcode', async (c) => {
+	const key = await settingService.setDonateQrcode(c, await c.req.json());
+	return c.json(result.ok(key));
+});
+
 app.put('/setting/setBlacklist', async (c) => {
 	const setting = await settingService.setBlacklist(c, await c.req.json());
 	return c.json(result.ok(setting));

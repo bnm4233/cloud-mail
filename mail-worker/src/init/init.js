@@ -24,9 +24,29 @@ const dbInit = {
 		await this.v3_4DB(c);
 		await this.v3_5DB(c);
 		await this.v3_6DB(c);
+		await this.v3_6_1DB(c);
 		await userService.initAdmin(c);
 		await settingService.refresh(c);
 		return c.text('success');
+	},
+
+	async v3_6_1DB(c) {
+		const ADD_COLUMN_SQL_LIST = [
+			`ALTER TABLE setting ADD COLUMN donate INTEGER NOT NULL DEFAULT 1;`,
+			`ALTER TABLE setting ADD COLUMN donate_qrcode TEXT NOT NULL DEFAULT '';`,
+			`ALTER TABLE setting ADD COLUMN donate_address TEXT NOT NULL DEFAULT '';`,
+			`ALTER TABLE setting ADD COLUMN donate_network TEXT NOT NULL DEFAULT 'TRC20';`
+		];
+
+		const promises = ADD_COLUMN_SQL_LIST.map(async (sql) => {
+			try {
+				await c.env.db.prepare(sql).run();
+			} catch (e) {
+				console.warn(`sql skip:${e.message}`);
+			}
+		});
+
+		await Promise.all(promises);
 	},
 
 	async v3_6DB(c) {

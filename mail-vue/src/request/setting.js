@@ -20,6 +20,10 @@ export function deleteBackground() {
     return http.delete('/setting/deleteBackground')
 }
 
+export function setDonateQrcode(donateQrcode) {
+    return http.put('/setting/setDonateQrcode', {donateQrcode})
+}
+
 export function setBlackList(params) {
     return http.put('/setting/setBlacklist', params)
 }
