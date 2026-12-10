@@ -4,7 +4,7 @@ const termsOfServiceHtml = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
-<title>服务条款 / Terms of Service - Cloud Mail</title>
+<title>服务条款 / Terms of Service - 无限邮 InfiniMail</title>
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -43,7 +43,7 @@ const termsOfServiceHtml = `<!DOCTYPE html>
     <section id="chinese">
       <h1>服务条款</h1>
       <p class="updated">最后更新：2026 年 12 月 11 日</p>
-      <p>欢迎使用 Cloud Mail（以下简称"本服务"）。请在注册或使用前仔细阅读本条款。一旦您注册账户或使用本服务，即表示您已阅读并同意接受本条款的约束。</p>
+      <p>欢迎使用<strong>无限邮 InfiniMail</strong>（以下简称"本服务"）。请在注册或使用前仔细阅读本条款。一旦您注册账户或使用本服务，即表示您已阅读并同意接受本条款的约束。</p>
 
       <h2>1. 服务说明</h2>
       <p>本服务是一个基于 Cloudflare 的邮箱收发平台，提供邮件接收、发送、附件存储及相关管理功能。本服务按"现状"提供，我们会尽力保障稳定运行，但不承诺服务永不中断或完全无错误。</p>
@@ -86,7 +86,7 @@ const termsOfServiceHtml = `<!DOCTYPE html>
     <section id="english">
       <h1>Terms of Service</h1>
       <p class="updated">Last updated: December 11, 2026</p>
-      <p>Welcome to Cloud Mail (the "Service"). Please read these terms carefully before registering or using the Service. By creating an account or using the Service, you agree to be bound by these terms.</p>
+      <p>Welcome to <strong>InfiniMail</strong> (the "Service"). Please read these terms carefully before registering or using the Service. By creating an account or using the Service, you agree to be bound by these terms.</p>
 
       <h2>1. The Service</h2>
       <p>The Service is a Cloudflare-based email platform providing email receiving, sending, attachment storage and related management features. It is provided "as is". We strive to keep it running reliably but do not guarantee uninterrupted or error-free operation.</p>

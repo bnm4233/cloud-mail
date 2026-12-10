@@ -10,6 +10,7 @@ import { handleWsUpgrade } from './websocket/connect';
 import proxyService from './service/proxy-service';
 import privacyPolicyHtml from './template/privacy-policy';
 import termsOfServiceHtml from './template/terms-of-service';
+import homePageHtml from './template/home-page';
 export { MailHub } from './websocket/hub'; // Durable Object 必须从 Worker 入口导出
 export default {
 	 async fetch(req, env, ctx) {
@@ -42,6 +43,17 @@ export default {
 				headers: {
 					'Content-Type': 'text/html; charset=utf-8',
 					'Cache-Control': 'public, max-age=3600'
+				}
+			});
+		}
+
+		// 公开首页：访问 / 展示应用介绍（供 OAuth 审核及访客了解）。
+		// 页面内 JS 检测到本地已登录 token 时自动跳入应用，未登录则留在介绍页。
+		if (url.pathname === '/' || url.pathname === '/index.html') {
+			return new Response(homePageHtml, {
+				headers: {
+					'Content-Type': 'text/html; charset=utf-8',
+					'Cache-Control': 'public, max-age=60'
 				}
 			});
 		}

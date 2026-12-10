@@ -400,7 +400,7 @@ const dbInit = {
 						reg_key INTEGER NOT NULL DEFAULT 1,
 						reg_verify_count INTEGER NOT NULL DEFAULT 1,
 						add_verify_count INTEGER NOT NULL DEFAULT 1,
-						notice_title TEXT NOT NULL DEFAULT 'Cloud Mail',
+						notice_title TEXT NOT NULL DEFAULT '无限邮 InfiniMail',
 						notice_content TEXT NOT NULL DEFAULT '',
 						notice_type TEXT NOT NULL DEFAULT 'none',
 						notice_duration INTEGER NOT NULL DEFAULT 0,
@@ -485,11 +485,11 @@ const dbInit = {
 						notice_title, notice_content, notice_type, notice_duration, notice_offset, notice_position, notice_width, notice, no_recipient,
 						login_domain, bucket, region, endpoint, s3_access_key, s3_secret_key
 					)
-					SELECT 0, 0, 0, 0, 'Cloud Mail', 2, 1, 1,
-						'{}', 0, 0.90,
-						'', '', 1, '', 1, '', 0,
-						1, 1, 1,
-						'Cloud Mail', ?, 'none', 0, 0, 'top-right', 340, 0, 1,
+				SELECT 0, 0, 0, 0, '无限邮 InfiniMail', 2, 1, 1,
+					'{}', 0, 0.90,
+					'', '', 1, '', 1, '', 0,
+					1, 1, 1,
+					'无限邮 InfiniMail', ?, 'none', 0, 0, 'top-right', 340, 0, 1,
 						0, '', '', '', '', ''
 					WHERE NOT EXISTS (SELECT 1 FROM setting)
 				`).bind(noticeContent),
