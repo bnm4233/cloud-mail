@@ -113,6 +113,11 @@
           <div class="switch" @click="show = 'login'" v-else>{{ $t('hasAccount') }} <span>{{ $t('loginSwitch') }}</span>
           </div>
         </template>
+        <div class="legal-links">
+          <a href="/privacy" target="_blank" rel="noopener">{{ $t('privacyPolicy') }}</a>
+          <span class="legal-sep">·</span>
+          <a href="/terms" target="_blank" rel="noopener">{{ $t('termsOfService') }}</a>
+        </div>
       </div>
     </div>
     <el-dialog class="bind-dialog" v-model="showBindForm"  title="注册邮箱" >
@@ -964,6 +969,27 @@ function submitRegister() {
   width: 180px;
   right: 50px;
   top: -90px;
+}
+
+.legal-links {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--el-text-color-secondary);
+
+  a {
+    color: var(--el-text-color-secondary);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--el-color-primary);
+      text-decoration: underline;
+    }
+  }
+
+  .legal-sep {
+    margin: 0 8px;
+  }
 }
 
 </style>

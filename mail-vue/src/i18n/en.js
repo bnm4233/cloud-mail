@@ -393,6 +393,8 @@ const en = {
     clientId: 'Client ID',
     clientSecret: 'Client Secret',
     notOwner: 'Base email does not belong to you',
+    privacyPolicy: 'Privacy Policy',
+    termsOfService: 'Terms of Service',
     donate: 'Donate',
     donateSetting: 'Donation settings',
     donateSwitch: 'Donate entry',
