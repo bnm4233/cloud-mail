@@ -403,7 +403,7 @@ const zh = {
     donateNetwork: '网络',
     donateNetworkDesc: '选择转账网络，务必与钱包地址一致',
     donateDesc: '如果您觉得本服务对您有帮助，欢迎自愿捐赠支持，您的每一份心意都是我们持续运营的动力，衷心感谢！',
-    donateScanTip: '扫码捐赠',
+    donateScanTip: '微信扫码捐赠',
     donateAddressTip: 'USDT 转账',
     donateCopyAddress: '复制地址',
 }

@@ -403,7 +403,7 @@ const en = {
     donateNetwork: 'Network',
     donateNetworkDesc: 'Choose the transfer network; it must match the wallet address',
     donateDesc: 'If you find this service helpful, you are welcome to support us with a voluntary donation. Every bit of kindness keeps us going. Thank you so much!',
-    donateScanTip: 'Scan to donate',
+    donateScanTip: 'Scan with WeChat to donate',
     donateAddressTip: 'USDT transfer',
     donateCopyAddress: 'Copy address',
 }
