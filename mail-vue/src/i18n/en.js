@@ -406,7 +406,6 @@ const en = {
     donateScanTip: 'Scan to donate',
     donateAddressTip: 'USDT transfer',
     donateCopyAddress: 'Copy address',
-    donateNetworkWarning: 'Thank you for your generous support! Please choose the {network} network when transferring so your donation arrives smoothly.',
 }
 
 export default en

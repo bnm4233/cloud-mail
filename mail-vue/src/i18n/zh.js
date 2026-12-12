@@ -406,6 +406,5 @@ const zh = {
     donateScanTip: '扫码捐赠',
     donateAddressTip: 'USDT 转账',
     donateCopyAddress: '复制地址',
-    donateNetworkWarning: '感谢您的慷慨支持！转账时请选择 {network} 网络，以便捐赠顺利到账。',
 }
 export default zh

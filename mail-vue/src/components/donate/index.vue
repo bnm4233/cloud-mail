@@ -27,9 +27,6 @@
           <Icon icon="solar:copy-linear" width="16" height="16" style="margin-right: 5px"/>
           {{ $t('donateCopyAddress') }}
         </el-button>
-        <div v-if="network" class="donate-network-warning">
-          {{ $t('donateNetworkWarning', {network}) }}
-        </div>
       </div>
     </div>
   </el-dialog>
@@ -136,13 +133,6 @@ defineExpose({open})
       text-align: center;
       cursor: pointer;
       margin-bottom: 10px;
-    }
-
-    .donate-network-warning {
-      font-size: 12px;
-      color: var(--el-color-warning);
-      text-align: center;
-      margin-top: 10px;
     }
   }
 }
