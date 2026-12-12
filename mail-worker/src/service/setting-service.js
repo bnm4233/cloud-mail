@@ -10,6 +10,9 @@ import {t} from '../i18n/i18n'
 import verifyRecordService from './verify-record-service';
 import userContext from '../security/user-context';
 import domainUtils from '../utils/domain-uitls';
+import userService from './user-service';
+import roleService from './role-service';
+import jwtUtils from '../utils/jwt-utils';
 
 const settingService = {
 
@@ -229,10 +232,43 @@ const settingService = {
 		return this.get(c);
 	},
 
+	// 按角色"可用域名"过滤下拉列表：管理员看全部；已登录用户按其角色；未登录按默认角色。
+	// 角色未配置可用域名（空）表示不限制，返回全部。与 hasAvailDomainPerm 校验保持一致。
+	async visibleDomainList(c, settingRow, token) {
+
+		const allDomains = settingRow.domainList || [];
+
+		let roleRow = null;
+
+		if (token) {
+			const jwt = c.req.header(constant.TOKEN_HEADER);
+			const payload = await jwtUtils.verifyToken(c, jwt);
+			if (payload?.userId) {
+				const userRow = await userService.selectById(c, payload.userId);
+				if (userRow) {
+					if (userRow.email === c.env.admin) {
+						return allDomains;
+					}
+					roleRow = await roleService.selectById(c, userRow.type);
+				}
+			}
+		} else {
+			roleRow = await roleService.selectDefaultRole(c);
+		}
+
+		if (!roleRow || !roleRow.availDomain) {
+			return allDomains;
+		}
+
+		// domainList 每项形如 "@example.com"，拼成完整邮箱再复用域名权限校验。
+		return allDomains.filter(domain => roleService.hasAvailDomainPerm(roleRow.availDomain, 'x' + domain));
+	},
+
 	async websiteConfig(c) {
 
 		const settingRow = await this.get(c);
 		const token = await userContext.getToken(c);
+		const domainList = await this.visibleDomainList(c, settingRow, token);
 
 		return {
 			register: settingRow.register,
@@ -248,7 +284,7 @@ const settingService = {
 			siteKey: settingRow.siteKey,
 			background: settingRow.background,
 			loginOpacity: settingRow.loginOpacity,
-			domainList: settingRow.loginDomain === 1 && !token ? [] : settingRow.domainList,
+			domainList: settingRow.loginDomain === 1 && !token ? [] : domainList,
 			regKey: settingRow.regKey,
 			regVerifyOpen: settingRow.regVerifyOpen,
 			addVerifyOpen: settingRow.addVerifyOpen,
