@@ -20,6 +20,7 @@ const en = {
 	oauthDisabled: 'This OAuth login is not enabled',
 	daySendLimit: 'Daily send limit reached',
 	totalSendLimit: 'Total send limit reached',
+	zeroSendLimit: 'You can send 0 emails',
 	daySendLack: 'Not enough remaining sends today',
 	totalSendLack: 'Not enough total remaining sends',
 	senderAccountNotExist: 'Sender email does not exist',

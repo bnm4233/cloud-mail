@@ -79,6 +79,7 @@ const en = {
     browserLogin: 'Browser login',
     unauthorized: 'Unauthorized',
     unlimited: 'Unlimited',
+    zeroSendLimit: 'You can send 0 emails',
     sendCount: 'Send email : ',
     accountCount: 'Add address : ',
     action: 'Action',

@@ -79,6 +79,7 @@ const zh = {
     browserLogin: '登录浏览器',
     unauthorized: '无权限',
     unlimited: '无限制',
+    zeroSendLimit: '可发送邮件次数0',
     sendCount: '邮件发送 :',
     accountCount: '邮箱添加 :',
     action: '操作',

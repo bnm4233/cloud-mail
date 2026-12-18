@@ -20,6 +20,7 @@ const zh = {
 	oauthDisabled: '该 OAuth 登录未启用',
 	daySendLimit: '发送次数已到达每日限制',
 	totalSendLimit: '发送次数已到达限制',
+	zeroSendLimit: '可发送邮件次数0',
 	daySendLack: '当日剩余发送次数不足',
 	totalSendLack: '剩余发送次数不足',
 	senderAccountNotExist: '发件人邮箱不存在',

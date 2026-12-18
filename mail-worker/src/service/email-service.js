@@ -464,8 +464,13 @@ const emailService = {
 
 		}
 
-		//如果不是管理员，权限设置了发送次数
-		if (c.env.admin !== userRow.email && roleRow.sendCount) {
+		//如果不是管理员，权限设置了发送次数（null 表示不限制）
+		if (c.env.admin !== userRow.email && roleRow.sendCount !== null && roleRow.sendCount !== undefined) {
+
+			//次数设为 0：禁止发送
+			if (Number(roleRow.sendCount) === 0) {
+				throw new BizError(t('zeroSendLimit'), 403);
+			}
 
 			if (userRow.sendCount >= roleRow.sendCount) {
 				if (roleRow.sendType === 'day') throw new BizError(t('daySendLimit'), 403);

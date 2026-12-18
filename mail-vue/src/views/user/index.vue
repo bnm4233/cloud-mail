@@ -794,6 +794,10 @@ function formatSendCount(user) {
     return t('unauthorized')
   }
 
+  if (user.sendAction.sendCount === 0) {
+    return t('zeroSendLimit');
+  }
+
   if (!user.sendAction.sendCount) {
     return t('unlimited');
   }

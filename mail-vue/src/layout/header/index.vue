@@ -181,6 +181,10 @@ const sendType = computed(() => {
     return t('sendInternal')
   }
 
+  if (userStore.user.role.sendCount === 0) {
+    return t('zeroSendLimit')
+  }
+
   if (!userStore.user.role.sendCount) {
     return t('unlimited')
   }
@@ -207,6 +211,10 @@ const sendCount = computed(() => {
 
   if (userStore.user.role.sendType === 'internal') {
     return null
+  }
+
+  if (userStore.user.role.sendCount === 0) {
+    return '0/0'
   }
 
   if (!userStore.user.role.sendCount) {
