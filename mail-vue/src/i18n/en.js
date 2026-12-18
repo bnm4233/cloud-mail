@@ -393,6 +393,14 @@ const en = {
     clientId: 'Client ID',
     clientSecret: 'Client Secret',
     notOwner: 'Base email does not belong to you',
+    adSetting: 'Ad settings',
+    adSwitch: 'Show ads',
+    adSwitchDesc: 'Display an ad at the top of the email body when enabled',
+    adCode: 'Ad code',
+    adCodePlaceholder: 'Paste the script from your Adsterra ad unit, e.g. <script>...</script>',
+    adCodeTip: 'Supports Adsterra script code; leave empty to hide. Click Save to apply.',
+    configured: 'Configured',
+    notConfigured: 'Not configured',
 }
 
 export default en

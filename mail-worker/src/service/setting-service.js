@@ -248,7 +248,9 @@ const settingService = {
 			googleClientId: settingRow.googleClientId,
 			googleSwitch: settingRow.googleSwitch,
 			minEmailPrefix: settingRow.minEmailPrefix,
-			projectLink: settingRow.projectLink
+			projectLink: settingRow.projectLink,
+			adSwitch: settingRow.adSwitch,
+			adCode: settingRow.adCode
 		};
 	},
 

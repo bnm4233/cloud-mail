@@ -394,6 +394,34 @@
             </div>
           </div>
 
+          <!-- Ad Settings Card -->
+          <div class="settings-card">
+            <div class="card-title">{{ $t('adSetting') }}</div>
+            <div class="card-content">
+              <div class="setting-item">
+                <div>
+                  <span>{{ $t('adSwitch') }}</span>
+                  <el-tooltip effect="dark" :content="$t('adSwitchDesc')">
+                    <Icon class="warning" icon="fe:warning" width="18" height="18"/>
+                  </el-tooltip>
+                </div>
+                <div>
+                  <el-switch @change="changeField('adSwitch', $event)" :before-change="beforeChange" :active-value="0"
+                             :inactive-value="1" v-model="setting.adSwitch"/>
+                </div>
+              </div>
+              <div class="setting-item">
+                <div><span>{{ $t('adCode') }}</span></div>
+                <div class="forward">
+                  <span>{{ adCodeForm ? $t('configured') : $t('notConfigured') }}</span>
+                  <el-button class="opt-button" size="small" type="primary" @click="openAdSetting">
+                    <Icon icon="fluent:settings-48-regular" width="18" height="18"/>
+                  </el-button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div class="settings-card">
             <div class="card-title">Workers AI</div>
             <div class="card-content">
@@ -509,6 +537,16 @@
           <el-input type="text" :placeholder="$t('addResendTokenDesc')" v-model="resendTokenForm.token" @keyup.enter="saveResendToken"/>
           <el-button type="primary" :loading="settingLoading" @click="saveResendToken">{{ $t('save') }}</el-button>
         </form>
+      </el-dialog>
+      <el-dialog v-model="adSettingShow" :title="$t('adSetting')" width="520">
+        <div class="ad-code-dialog">
+          <el-input type="textarea" :rows="10" v-model="adCodeForm" :placeholder="$t('adCodePlaceholder')"
+                    resize="vertical"/>
+          <div class="ad-code-tip">{{ $t('adCodeTip') }}</div>
+        </div>
+        <template #footer>
+          <el-button :loading="settingLoading" type="primary" @click="saveAdCode">{{ $t('save') }}</el-button>
+        </template>
       </el-dialog>
       <el-dialog v-model="turnstileShow" :title="$t('addTurnstileSecret')" width="340"
                  @closed="turnstileForm.secretKey = '';turnstileForm.siteKey = ''">
@@ -963,6 +1001,7 @@ const blackFormShow = ref(false)
 const autoCleanShow = ref(false)
 const aiCodeFilterShow = ref(false)
 const turnstileShow = ref(false)
+const adSettingShow = ref(false)
 const tgSettingShow = ref(false)
 const noticePopupShow = ref(false)
 const thirdEmailShow = ref(false)
@@ -1047,6 +1086,7 @@ const blackListForm = ref({
   blackFrom: []
 })
 const aiCodeFilter = ref([])
+const adCodeForm = ref('')
 
 const tgChatId = ref([])
 const customDomain = ref('')
@@ -1095,6 +1135,7 @@ function getSettings() {
   settingReady.value = false
   settingQuery().then(settingData => {
     setting.value = settingData
+    adCodeForm.value = settingData.adCode || ''
     settingStore.domainList = settingData.domainList;
     resendTokenForm.domain = setting.value.domainList[0]
     loginOpacity.value = setting.value.loginOpacity
@@ -1469,6 +1510,16 @@ function saveAutoClean() {
 
 function saveAiCodeFilter() {
   editSetting({aiCodeFilter: aiCodeFilter.value + ''})
+}
+
+function openAdSetting() {
+  adCodeForm.value = setting.value.adCode || ''
+  adSettingShow.value = true
+}
+
+function saveAdCode() {
+  editSetting({adCode: adCodeForm.value})
+  adSettingShow.value = false
 }
 
 const opacityChange = debounce(doOpacityChange, 1000, {
@@ -2178,6 +2229,17 @@ function editSetting(settingForm, refreshStatus = true) {
 
 .dialog-input {
   margin-bottom: 15px;
+}
+
+.ad-code-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .ad-code-tip {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
 }
 
 .force-path-style {

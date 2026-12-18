@@ -393,5 +393,13 @@ const zh = {
     clientId: '客户端 ID',
     clientSecret: '客户端密钥',
     notOwner: '基础邮箱不属于您',
+    adSetting: '广告设置',
+    adSwitch: '显示广告',
+    adSwitchDesc: '开启后在邮件正文开头展示广告',
+    adCode: '广告代码',
+    adCodePlaceholder: '粘贴 Adsterra 广告单元提供的脚本代码，例如 <script>...</script>',
+    adCodeTip: '支持 Adsterra 的脚本代码；留空则不显示。修改后点保存生效。',
+    configured: '已配置',
+    notConfigured: '未配置',
 }
 export default zh

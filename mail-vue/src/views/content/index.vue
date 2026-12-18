@@ -43,8 +43,21 @@
             <el-alert v-if="email.status === 5" :closable="false" :title="$t('delayed')" class="email-msg" type="warning" show-icon />
           </div>
           <el-scrollbar class="htm-scrollbar" :class="!email.attList?.length ? 'bottom-distance' : ''">
-            <ShadowHtml class="shadow-html" :html="formatImage(email.content)" v-if="email.content" />
-            <pre v-else class="email-text" >{{email.text}}</pre>
+            <ShadowHtml class="shadow-html" :html="formatImage(email.content)" :ad-doc="adEnabled ? adDoc : ''"
+                        v-if="email.content" />
+            <template v-else>
+              <div class="ad-slot" v-if="adEnabled && adCode">
+                <iframe
+                    class="ad-frame"
+                    :srcdoc="adDoc"
+                    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
+                    scrolling="no"
+                    frameborder="0"
+                    referrerpolicy="no-referrer"
+                ></iframe>
+              </div>
+              <pre class="email-text" >{{email.text}}</pre>
+            </template>
           </el-scrollbar>
           <div class="att" v-if="email.attList?.length > 0">
             <div class="att-title">
@@ -114,6 +127,14 @@ let senderResizeObserver = null
 const showPreview = ref(false)
 const srcList = reactive([])
 
+const adEnabled = computed(() => settingStore.settings.adSwitch === 0)
+const adCode = computed(() => settingStore.settings.adCode || '')
+const adDoc = computed(() => {
+  const base = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    + '<style>html,body{margin:0;padding:0;width:100%;overflow:hidden;background:transparent;font-family:inherit}'
+    + '#ad{width:100%;box-sizing:border-box}</style></head><body><div id="ad">';
+  return base + adCode.value + '</div></body></html>';
+})
 
 const email = computed(() => emailStore.contentData.email || {
   emailId: 0,
@@ -559,5 +580,24 @@ const handleDelete = () => {
   margin-bottom: 30px;
 }
 
+.ad-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 24px auto 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--light-border-color);
+  border-bottom: 1px solid var(--light-border-color);
+  width: 100%;
+  max-width: 600px;
+
+  .ad-frame {
+    width: 100%;
+    min-height: 120px;
+    border: none;
+    background: transparent;
+  }
+}
 
 </style>
